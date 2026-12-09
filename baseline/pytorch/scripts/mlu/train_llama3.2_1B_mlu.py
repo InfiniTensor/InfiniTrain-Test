@@ -1351,7 +1351,7 @@ if __name__ == "__main__":
                 rounded = [f"{v:.4f}" for v in flat]
                 print(f"[{name}] output 0: {rounded}")
 
-            for name_param, param in module.named_parameters(recurse=False):  
+            for name_param, param in module.named_parameters(recurse=False):
                 min_w = param.min().item()
                 max_w = param.max().item()
                 flat_w = param.flatten()[:10].cpu().tolist()
@@ -1647,7 +1647,7 @@ if __name__ == "__main__":
     avg_throughput = np.mean([t[1] for t in timings])
     print0(f"final {len(timings)} iters Latency avg: {avg_latency:.3f}ms")
     print0(f"final {len(timings)} iters Throughput avg: {avg_throughput:.0f} tok/s")
-    print0(f"peak memory consumption: {(torch.mlu.max_memory_allocated() if device_type == "mlu" else torch.cuda.max_memory_allocated()) // 1024 // 1024} MiB")
+    print0(f"peak memory consumption: {(torch.mlu.max_memory_allocated() if device_type == 'mlu' else torch.cuda.max_memory_allocated()) // 1024 // 1024} MiB")
 
     # -------------------------------------------------------------------------
     # clean up nice

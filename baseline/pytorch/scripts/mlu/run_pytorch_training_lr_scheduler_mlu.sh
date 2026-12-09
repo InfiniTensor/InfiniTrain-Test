@@ -3,7 +3,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 TRAINING_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
-REPO_ROOT="$(cd -- "${TRAINING_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd -- "${TRAINING_DIR}/../../.." && pwd)"
 cd "${TRAINING_DIR}"
 
 # MLU mirror of ../run_pytorch_training_lr_scheduler.sh (case-for-case).

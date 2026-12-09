@@ -8,7 +8,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 TRAINING_DIR="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
-REPO_ROOT="$(cd -- "${TRAINING_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd -- "${TRAINING_DIR}/../../.." && pwd)"
 cd "${TRAINING_DIR}"
 
 # Defaults are resolved relative to the repo root; override any of them via

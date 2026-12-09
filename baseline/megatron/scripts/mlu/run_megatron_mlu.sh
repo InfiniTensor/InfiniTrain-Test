@@ -2,13 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd -- "${SCRIPT_DIR}/../.." && pwd)"
+REPO_ROOT="$(cd -- "${SCRIPT_DIR}/../../../.." && pwd)"
 cd "${SCRIPT_DIR}"
 
 # Defaults are resolved relative to the repo root; override any of them via
 # the environment when the assets live elsewhere (e.g. a shared NFS mount).
 INPUT_BIN="${MIXTRAL_INPUT_BIN:-${REPO_ROOT}/data/llmc/llama3/tinyshakespeare/tiny_shakespeare_train.bin}"
-MODEL_DIR="${MEGATRON_MODEL_DIR:-${SCRIPT_DIR}/../models}"
+MODEL_DIR="${MEGATRON_MODEL_DIR:-${SCRIPT_DIR}/../../models}"
 EXPORT="${MODEL_DIR}/mixtral_megatron_export.bin"
 MEGATRON_PATH="${MEGATRON_PATH:-}"  # empty = use the installed megatron.core package
 MASTER_PORT_BASE="${MEGATRON_MASTER_PORT_BASE:-29571}"
