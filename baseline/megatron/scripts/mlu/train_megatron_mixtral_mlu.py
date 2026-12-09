@@ -9,15 +9,17 @@ The usual entry point is the companion shell script, which first writes a local
 LLMC checkpoint under baseline/megatron/models and then trains from it:
     ./run_megatron_mlu.sh
 
+The commands below are run from this directory (baseline/megatron/scripts/mlu);
+the paths shown are the runner's defaults.
 Export an LLMC checkpoint manually:
     python3 train_megatron_mixtral_mlu.py \
         --num_iterations 0 \
-        --write_model_path ../models/mixtral_megatron_export.bin
+        --write_model_path ../../models/mixtral_megatron_export.bin
 
 Train from the exported LLMC checkpoint manually:
     python3 train_megatron_mixtral_mlu.py \
-        --weights_path ../models/mixtral_megatron_export.bin \
-        --input_bin /data1/shared/InfiniTrain-dev/data/llmc/llama3/tinyshakespeare/tiny_shakespeare_train.bin \
+        --weights_path ../../models/mixtral_megatron_export.bin \
+        --input_bin ../../../../data/llmc/llama3/tinyshakespeare/tiny_shakespeare_train.bin \
         --num_iterations 10 \
         --log_interval 1 \
         --print_timing
@@ -39,7 +41,7 @@ import torch.nn.functional as F
 import torch_mlu  # registers the MLU backend (torch.mlu)
 
 
-REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[4]
 DEFAULT_MEGATRON_PATH = os.environ.get("MEGATRON_PATH", str(REPO_ROOT / "third_party" / "Megatron-LM"))
 
 
@@ -530,7 +532,8 @@ def parse_args():
 def configure_float32_matmul():
     # InfiniTrain CUDA GEMM uses CUBLAS_COMPUTE_32F for fp32.
     # Disable PyTorch/Megatron TF32 so fp32 loss validation compares the same math mode.
-    torch.backends.cuda.matmul.allow_tf32 = False
+    # The torch.backends.cuda knob is a no-op under torch_mlu and only warns.
+    torch.backends.mlu.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     if hasattr(torch, "set_float32_matmul_precision"):
         torch.set_float32_matmul_precision("highest")
